@@ -1,9 +1,10 @@
 package org.inventarioTienda;
 
 public class Producto {
-    String codigo, nombre;
-    double precio;
-    int stock;
+    private String codigo;
+    private String nombre;
+    private double precio;
+    private int stock;
 
     // Constructor
     public Producto(String codigo, String nombre, double precio, int stock) {
@@ -27,16 +28,24 @@ public class Producto {
         return stock;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public boolean setPrecio(double precio) {
+        if (precio >= 0) {
+            this.precio=precio;
+            return true;
+        }
+        return false;
     }
 
     public boolean reponer(int cantidad) {
-        return cantidad>0;
+        if (cantidad>0) {
+            this.stock += cantidad;
+            return true;
+        }
+        return false;
     }
 
     public boolean vender(int cantidad) {
-        if (cantidad>0 && cantidad < this.stock) {
+        if (cantidad>0 && cantidad <= this.stock) {
             this.stock -= cantidad;
             return true;
         }
@@ -44,28 +53,25 @@ public class Producto {
     }
 
     public boolean aplicarDescuento(double porcentaje) {
-        if (porcentaje > 0 && porcentaje <= 100) {
-            double resta = this.precio * porcentaje;
-            this.precio-=resta;
+        if (porcentaje >= 0 && porcentaje <= 100) {
+            this.precio=this.precio * (porcentaje / 100.0);
             return true;
         }
         return false;
     }
 
     public boolean hayStock() {
-
-        return false;
+        return this.stock >= 1;
     }
 
     public double calcularValorStock() {
-
-        return 0.0;
+        return this.precio * this.stock;
     }
 
     public String toString() {
         return this.codigo + " - " +
                 " - " + this.nombre +
                 " - " + this.precio +
-                "€ - " + this.stock + " uds.";
+                " € - " + this.stock + " uds.";
     }
 }
