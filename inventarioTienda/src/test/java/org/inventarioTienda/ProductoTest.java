@@ -2,13 +2,14 @@ package org.inventarioTienda;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.Test;
 
 public class ProductoTest {
     @Test
     void constructorDatosCorrectos() {
-        Producto producto = new Producto("P001", "Teclado", 20.0, 10);
+        Producto producto = new Producto("P1", "Teclado", 20.0, 10);
 
         assertEquals("P1", producto.getCodigo());
         assertEquals("Teclado", producto.getNombre());
@@ -18,7 +19,7 @@ public class ProductoTest {
 
     @Test
     void constructorPrecioNegativo() {
-        Producto producto = new Producto("P2", "Monitor", 20.0, 10);
+        Producto producto = new Producto("P2", "Monitor", -20, 10);
 
         assertEquals(0.0, producto.getPrecio());
     }
@@ -34,7 +35,7 @@ public class ProductoTest {
     void constructorNombreVacio() {
         Producto producto = new Producto("P4", "", 20.0, 10);
 
-        assertEquals("Vacio", producto.getNombre());
+        assertEquals("Sin nombre", producto.getNombre());
     }
 
     @Test
@@ -57,7 +58,7 @@ public class ProductoTest {
     void venderMas() {
         Producto producto = new Producto("P5", "Teclado", 20.0, 10);
 
-        assertTrue(producto.vender(11));
+        assertFalse(producto.vender(11));
         assertEquals(10, producto.getStock());
     }
 
@@ -65,7 +66,7 @@ public class ProductoTest {
     void venderCantidad0() {
         Producto producto = new Producto("P5", "Teclado", 20.0, 10);
 
-        assertTrue(producto.vender(0));
+        assertFalse(producto.vender(0));
         assertEquals(10, producto.getStock());
     }
 
@@ -73,7 +74,15 @@ public class ProductoTest {
     void venderCantNegativa() {
         Producto producto = new Producto("P5", "Teclado", 20.0, 10);
 
-        assertTrue(producto.vender(-10));
+        assertFalse(producto.vender(-10));
         assertEquals(10, producto.getStock());
+    }
+
+    @Test
+    void reponer() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        
+
     }
 }
