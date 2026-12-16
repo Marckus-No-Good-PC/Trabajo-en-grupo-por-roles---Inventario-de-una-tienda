@@ -24,6 +24,7 @@ public class Producto {
         } else {
             this.stock = stock;
         }
+
     }
 
     // Getters
@@ -70,6 +71,7 @@ public class Producto {
     public boolean aplicarDescuento(double porcentaje) {
         if (porcentaje >= 0 && porcentaje <= 100) {
             this.precio *= 1 - porcentaje / 100.0;
+            this.precio *= 1 - porcentaje / 100.0;
             return true;
         }
         return false;
@@ -89,4 +91,17 @@ public class Producto {
                 " - " + this.precio +
                 " € - " + this.stock + " uds.";
     }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
 }
