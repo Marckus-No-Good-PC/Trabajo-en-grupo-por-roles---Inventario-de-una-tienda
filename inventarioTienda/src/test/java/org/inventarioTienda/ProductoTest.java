@@ -1,0 +1,79 @@
+package org.inventarioTienda;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+public class ProductoTest {
+    @Test
+    void constructorDatosCorrectos() {
+        Producto producto = new Producto("P001", "Teclado", 20.0, 10);
+
+        assertEquals("P1", producto.getCodigo());
+        assertEquals("Teclado", producto.getNombre());
+        assertEquals(20.0, producto.getPrecio());
+        assertEquals(10, producto.getStock());
+    }
+
+    @Test
+    void constructorPrecioNegativo() {
+        Producto producto = new Producto("P2", "Monitor", 20.0, 10);
+
+        assertEquals(0.0, producto.getPrecio());
+    }
+
+    @Test
+    void constructorStockNegativo() {
+        Producto producto = new Producto("P3", "Raton", 20.0, -10);
+
+        assertEquals(0, producto.getStock());
+    }
+
+    @Test
+    void constructorNombreVacio() {
+        Producto producto = new Producto("P4", "", 20.0, 10);
+
+        assertEquals("Vacio", producto.getNombre());
+    }
+
+    @Test
+    void venderNormal() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto.vender(5));
+        assertEquals(5, producto.getStock());
+    }
+
+    @Test
+    void venderTodoStock() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto.vender(10));
+        assertEquals(0, producto.getStock());
+    }
+
+    @Test
+    void venderMas() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto.vender(11));
+        assertEquals(10, producto.getStock());
+    }
+
+    @Test
+    void venderCantidad0() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto.vender(0));
+        assertEquals(10, producto.getStock());
+    }
+
+    @Test
+    void venderCantNegativa() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto.vender(-10));
+        assertEquals(10, producto.getStock());
+    }
+}

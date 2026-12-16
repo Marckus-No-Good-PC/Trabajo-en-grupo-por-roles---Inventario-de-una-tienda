@@ -30,26 +30,29 @@ public class Producto {
     public String getCodigo() {
         return codigo;
     }
+
     public String getNombre() {
         return nombre;
     }
+
     public double getPrecio() {
         return precio;
     }
+
     public int getStock() {
         return stock;
     }
 
     public boolean setPrecio(double precio) {
         if (precio >= 0) {
-            this.precio=precio;
+            this.precio = precio;
             return true;
         }
         return false;
     }
 
     public boolean reponer(int cantidad) {
-        if (cantidad>0) {
+        if (cantidad > 0) {
             this.stock += cantidad;
             return true;
         }
@@ -57,7 +60,7 @@ public class Producto {
     }
 
     public boolean vender(int cantidad) {
-        if (cantidad>0 && cantidad <= this.stock) {
+        if (cantidad > 0 && cantidad <= this.stock) {
             this.stock -= cantidad;
             return true;
         }
