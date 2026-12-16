@@ -8,10 +8,22 @@ public class Producto {
 
     // Constructor
     public Producto(String codigo, String nombre, double precio, int stock) {
-        this.codigo=codigo;
-        this.nombre=nombre;
-        this.precio=precio;
-        this.stock=stock;
+        this.codigo = codigo;
+        if (nombre.isEmpty()) {
+            this.nombre = "Sin nombre";
+        } else {
+            this.nombre = nombre;
+        }
+        if (precio < 0) {
+            this.precio = 0;
+        } else {
+            this.precio = precio;
+        }
+        if (stock < 0) {
+            this.stock = 0;
+        } else {
+            this.stock = stock;
+        }
     }
 
     // Getters
@@ -54,7 +66,7 @@ public class Producto {
 
     public boolean aplicarDescuento(double porcentaje) {
         if (porcentaje >= 0 && porcentaje <= 100) {
-            this.precio=this.precio * (porcentaje / 100.0);
+            this.precio *= 1 - porcentaje / 100.0;
             return true;
         }
         return false;
