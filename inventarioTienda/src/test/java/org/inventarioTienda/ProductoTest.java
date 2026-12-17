@@ -82,7 +82,35 @@ public class ProductoTest {
     void reponer() {
         Producto producto = new Producto("P5", "Teclado", 20.0, 10);
 
-        
+        assertTrue(producto.reponer(3));
+        assertEquals(13, producto.getStock());
+        assertFalse(producto.reponer(0));
+        assertEquals(13, producto.getStock());
+        assertFalse(producto.reponer(-1));
+        assertEquals(13, producto.getStock());
+    }
 
+    @Test
+    void setPrecio() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto.setPrecio(10.0));
+        assertEquals(10.0, producto.getPrecio());
+        assertTrue(producto.setPrecio(0));
+        assertEquals(0.0, producto.getPrecio());
+        assertFalse(producto.setPrecio(-10.0));
+        assertEquals(0.0, producto.getPrecio());
+    }
+
+    @Test
+    void aplicarDescuento() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto.aplicarDescuento(50));
+        assertEquals(10.0, producto.getPrecio());
+        assertTrue(producto.aplicarDescuento(0));
+        assertEquals(20, producto.getPrecio());
+        assertFalse(producto.aplicarDescuento(100));
+        assertEquals(0.0, producto.getPrecio());
     }
 }
