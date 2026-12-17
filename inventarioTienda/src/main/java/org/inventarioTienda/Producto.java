@@ -70,8 +70,7 @@ public class Producto {
 
     public boolean aplicarDescuento(double porcentaje) {
         if (porcentaje >= 0 && porcentaje <= 100) {
-            this.precio *= 1 - porcentaje / 100.0;
-            this.precio *= 1 - porcentaje / 100.0;
+            this.precio -= 1 * porcentaje / 100.0;
             return true;
         }
         return false;
