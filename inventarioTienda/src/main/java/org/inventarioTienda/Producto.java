@@ -81,9 +81,8 @@ public class Producto {
         return this.stock >= 1;
     }
 
-    public double calcularValorStock(int stock, double precio) {
-        double valor = precio * stock;
-        return valor;
+    public double calcularValorStock() {
+        return this.precio * this.stock;
     }
 
     public String toString() {

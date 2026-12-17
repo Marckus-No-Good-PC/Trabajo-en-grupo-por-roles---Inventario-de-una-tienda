@@ -138,7 +138,8 @@ public class ProductoTest {
     void calcularValorStock() {
         Producto producto = new Producto("P5", "Teclado", 20.0, 10);
 
-        assertEquals(200, producto.calcularValorStock(10, 20));
+        assertEquals(200, producto.calcularValorStock());
+        assertEquals(20.0, producto.getPrecio());
     }
 
 }
