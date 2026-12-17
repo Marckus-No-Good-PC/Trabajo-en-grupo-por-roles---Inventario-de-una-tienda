@@ -70,7 +70,8 @@ public class Producto {
 
     public boolean aplicarDescuento(double porcentaje) {
         if (porcentaje >= 0 && porcentaje <= 100) {
-            this.precio -= 1 * porcentaje / 100.0;
+            double discount = precio - (precio * (porcentaje / 100.0));
+            this.precio = discount;
             return true;
         }
         return false;
@@ -80,8 +81,9 @@ public class Producto {
         return this.stock >= 1;
     }
 
-    public double calcularValorStock() {
-        return this.precio * this.stock;
+    public double calcularValorStock(int stock, double precio) {
+        double valor = precio * stock;
+        return valor;
     }
 
     public String toString() {

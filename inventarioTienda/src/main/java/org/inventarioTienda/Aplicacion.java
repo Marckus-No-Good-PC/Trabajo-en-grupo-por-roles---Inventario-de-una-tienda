@@ -125,7 +125,9 @@ public class Aplicacion {
                 case 6:
                     double precio_total_inventario = 0;
                     for (int index = 0; index < cosas.size(); index++) {
-                        precio_total_inventario += cosas.get(index).calcularValorStock();
+                        Producto producto = cosas.get(index);
+                        precio_total_inventario += producto.calcularValorStock(producto.getStock(),
+                                producto.getPrecio());
                     }
                     System.out.println("El valor total del inventario son " + precio_total_inventario + " €");
                     break;

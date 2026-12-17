@@ -106,11 +106,39 @@ public class ProductoTest {
     void aplicarDescuento() {
         Producto producto = new Producto("P5", "Teclado", 20.0, 10);
 
-        assertTrue(producto.aplicarDescuento(50));
-        assertEquals(10.0, producto.getPrecio());
-        assertTrue(producto.aplicarDescuento(0));
-        assertEquals(20, producto.getPrecio());
-        assertFalse(producto.aplicarDescuento(100));
-        assertEquals(0.0, producto.getPrecio());
+        assertTrue(producto.aplicarDescuento(25));
+        assertEquals(15.0, producto.getPrecio());
+
+        Producto producto2 = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto2.aplicarDescuento(0));
+        assertEquals(20, producto2.getPrecio());
+
+        Producto producto3 = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertTrue(producto3.aplicarDescuento(100));
+        assertEquals(0.0, producto3.getPrecio());
     }
+
+    @Test
+    void hayStock() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 0);
+
+        assertFalse(producto.hayStock());
+    }
+
+    @Test
+    void hayStock1() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 1);
+
+        assertTrue(producto.hayStock());
+    }
+
+    @Test
+    void calcularValorStock() {
+        Producto producto = new Producto("P5", "Teclado", 20.0, 10);
+
+        assertEquals(200, producto.calcularValorStock(10, 20));
+    }
+
 }
