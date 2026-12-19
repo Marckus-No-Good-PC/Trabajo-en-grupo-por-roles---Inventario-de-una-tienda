@@ -3,7 +3,7 @@ package org.inventarioTienda;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class Aplicacion {
+public class AppInventario {
     public static void main(String[] args) {
         ArrayList<Producto> cosas = new ArrayList<Producto>();
         cosas.add(new Producto("aa", "Ventilador", 20.00, 10));
@@ -11,7 +11,7 @@ public class Aplicacion {
         cosas.add(new Producto("cc", "Caja", 33.00, 10));
         Scanner entrada = new Scanner(System.in);
         boolean salir = false;
-        int opcion = 0;
+        int opcion;
         while (salir == false) {
             System.out.println("|--------Menu--------|");
             System.out.println("1. Listar productos");
@@ -128,7 +128,7 @@ public class Aplicacion {
                         Producto producto = cosas.get(index);
                         precio_total_inventario += producto.calcularValorStock();
                     }
-                    System.out.println("El valor total del inventario son " + precio_total_inventario + " €");
+                    System.out.println("El valor total del inventario son " + precio_total_inventario + " euros.");
                     break;
 
                 case 0:
